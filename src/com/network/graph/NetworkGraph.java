@@ -81,4 +81,26 @@ public class NetworkGraph {
 
         return path;
     }
+
+    public boolean isConnected() {
+        if(routers.isEmpty()) return true;
+        Set<String> visited = new HashSet<>();
+        Queue<String> queue = new LinkedList<>();
+
+        String startId = routers.keySet().iterator().next();
+        visited.add(startId);
+        queue.add(startId);
+
+        while(!queue.isEmpty()) {
+            String v = queue.poll();
+            for(Link neighbour : routers.get(v).neighbours) {
+                String connectedNode = neighbour.target.id;
+                if(!visited.contains(connectedNode)){
+                    visited.add(connectedNode);
+                    queue.add(connectedNode);
+                }
+            }
+        }
+        return routers.size() == visited.size();
+    }
 }

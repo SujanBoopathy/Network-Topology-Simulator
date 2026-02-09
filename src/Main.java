@@ -42,5 +42,7 @@ public class Main {
             System.out.println("Shortest Path: " + String.join(" -> ", optimalPath));
             System.out.println("Success! The algorithm correctly bypassed the high-latency 'Satellite' route.");
         }
+
+        System.out.println("Network is connected - "+network.isConnected());
     }
 }
